@@ -8,7 +8,7 @@ using Verse;
 namespace WeaponsSorter;
 
 [StaticConstructorOnStartup]
-public class WeaponsSorter
+public static class WeaponsSorter
 {
     public static readonly ThingCategoryDef CeAmmoCategoryDef;
     private static readonly IEnumerable<ThingCategoryDef> categoriesToIgnore = new List<ThingCategoryDef>();
@@ -759,56 +759,44 @@ public class WeaponsSorter
             var somethingChosen = false;
             var isGrenade = false;
 
-            if (WeaponsSorterMod.Instance.Settings.GrenadesSeparate)
+            if (WeaponsSorterMod.Instance.Settings.GrenadesSeparate &&
+                (weapon.GetCompProperties<CompProperties_Explosive>() != null && weapon.tools == null ||
+                 weapon.weaponTags?.Any(tag => tag.ToLower().Contains("grenade")) == true))
             {
-                if (weapon.GetCompProperties<CompProperties_Explosive>() != null && weapon.tools == null ||
-                    weapon.weaponTags?.Any(tag => tag.ToLower().Contains("grenade")) == true)
-                {
-                    weapon.thingCategories.Add(grenadeThingCategory);
-                    grenadeThingCategory.childThingDefs.Add(weapon);
-                    somethingChosen = true;
-                    isGrenade = true;
-                }
+                weapon.thingCategories.Add(grenadeThingCategory);
+                grenadeThingCategory.childThingDefs.Add(weapon);
+                somethingChosen = true;
+                isGrenade = true;
             }
 
-            if (ModLister.RoyaltyInstalled && WeaponsSorterMod.Instance.Settings.BladeLinkSeparate)
+            if (ModLister.RoyaltyInstalled && WeaponsSorterMod.Instance.Settings.BladeLinkSeparate &&
+                weapon.weaponTags?.Contains("Bladelink") == true)
             {
-                if (weapon.weaponTags?.Contains("Bladelink") == true)
-                {
-                    weapon.thingCategories.Add(bladeLinkThingCategory);
-                    bladeLinkThingCategory.childThingDefs.Add(weapon);
-                    somethingChosen = true;
-                }
+                weapon.thingCategories.Add(bladeLinkThingCategory);
+                bladeLinkThingCategory.childThingDefs.Add(weapon);
+                somethingChosen = true;
             }
 
-            if (WeaponsSorterMod.Instance.Settings.RangedSeparate)
+            if (WeaponsSorterMod.Instance.Settings.RangedSeparate && weapon.IsRangedWeapon && !isGrenade)
             {
-                if (weapon.IsRangedWeapon && !isGrenade)
-                {
-                    weapon.thingCategories.Add(rangedThingCategory);
-                    rangedThingCategory.childThingDefs.Add(weapon);
-                    somethingChosen = true;
-                }
+                weapon.thingCategories.Add(rangedThingCategory);
+                rangedThingCategory.childThingDefs.Add(weapon);
+                somethingChosen = true;
             }
 
-            if (WeaponsSorterMod.Instance.Settings.MeleeSeparate)
+            if (WeaponsSorterMod.Instance.Settings.MeleeSeparate && !weapon.IsRangedWeapon)
             {
-                if (!weapon.IsRangedWeapon)
-                {
-                    weapon.thingCategories.Add(meleeThingCategory);
-                    meleeThingCategory.childThingDefs.Add(weapon);
-                    somethingChosen = true;
-                }
+                weapon.thingCategories.Add(meleeThingCategory);
+                meleeThingCategory.childThingDefs.Add(weapon);
+                somethingChosen = true;
             }
 
-            if (WeaponsSorterMod.Instance.Settings.OneHandedSeparate)
+            if (WeaponsSorterMod.Instance.Settings.OneHandedSeparate &&
+                weapon.weaponTags?.Contains("CE_OneHandedWeapon") == true)
             {
-                if (weapon.weaponTags?.Contains("CE_OneHandedWeapon") == true)
-                {
-                    weapon.thingCategories.Add(oneHandedThingCategory);
-                    oneHandedThingCategory.childThingDefs.Add(weapon);
-                    somethingChosen = true;
-                }
+                weapon.thingCategories.Add(oneHandedThingCategory);
+                oneHandedThingCategory.childThingDefs.Add(weapon);
+                somethingChosen = true;
             }
 
             if (somethingChosen)

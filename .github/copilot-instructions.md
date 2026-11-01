@@ -1,64 +1,89 @@
-# GitHub Copilot Instructions for RimWorld Modding - Weapons Sorter
+# GitHub Copilot Instructions for WeaponsSorter Mod
 
 ## Mod Overview and Purpose
-**Weapons Sorter** is a user-friendly mod designed to help players efficiently manage and organize their weapons in RimWorld. The mod introduces enhanced sorting capabilities, allowing items to be categorized based on various properties. This mod isn’t limited to vanilla content; it seamlessly integrates with all weapons, including those added by other mods, ensuring a consistent and customizable experience for players.
+
+The **WeaponsSorter** mod is designed to enhance the management and organization of weapons in the game RimWorld. It provides users with the ability to sort weapons based on various properties, making it easier to navigate and manage their arsenal.
 
 ## Key Features and Systems
-- **Dynamic Sorting Options:**
-  - **Tech Level Sorting**: Categorize weapons based on their technological advancement levels, from neolithic to spacer tech.
-  - **Mod Name Sorting**: Group weapons according to the mod that introduced them, aiding in organization for mod-heavy games.
-  - **Weapon Tag Sorting**: Classify weapons using specific tags, providing flexibility in how categories are defined.
-  - **Ammo Set Sorting (Combat Extended)**: Group CE-compatible weapons by their configured `ammoSet` when Combat Extended is active.
-  - **Subcategories for Weapon Types**: Further granularity is offered with subcategories for:
-    - **Grenades**
-    - **Ranged Weapons**
-    - **Melee Weapons**
 
-- **Compatibility and Stability**:
-  - Compatible with both modded and vanilla weapons.
-  - Confirms functionality alongside Combat Extended (CE).
-  - Safe to be added or removed from save files without causing issues.
+### Sorting Options
+- **Tech-Level**: Sort weapons by their technological advancement level.
+- **Mod-Name**: Sort weapons by the name of the mod they belong to.
+- **Weapon-Tag**: Sort weapons by any custom tags assigned to them.
+- **Grenades Subcategory**: Organize grenades separately for easy identification.
+- **Ranged Subcategory**: Group ranged weapons together.
+- **Melee Subcategory**: Group melee weapons together.
 
-- **Multilingual Support**: Available in multiple languages including Russian, Chinese, French, and Korean, ensuring wide accessibility.
+### Compatibility
+- Works with all weapons, both vanilla and modded.
+- Safe to add or remove from saves.
+- Verified to work with CE (Community Edition) of RimWorld.
+
+### Translations
+- **Russian**: By Reiquard
+- **Chinese**: By HawnHan
+- **French**: By qux
+- **Korean**: By isty2e
 
 ## Coding Patterns and Conventions
-- **C# Structure**:
-  - Follow object-oriented principles.
-  - Maintain clear and descriptive naming for methods and variables to improve readability and maintainability.
-  - Use PascalCase for class and method names (e.g., `WeaponsSorterMod`, `DoSettingsWindowContents`).
-  - Adopt camelCase for local variables and parameters (e.g., `addWeaponToCategory`, `sortByMod`).
 
-- **File Organization**:
-  - Group related classes and types within the same namespace and file where appropriate.
-  - Separate files logically (e.g., settings management in `WeaponsSorterSettings.cs`).
+### C# Files
+The mod primarily consists of three C# files, each playing a specific role in the sorting functionality:
 
-## XML Integration
-- **ThingCategoryDefs**:
-  - Utilize the `ThingCategoryDef` in XML files for defining custom weapon categories.
-  - Ensure XML structure is consistent and follows RimWorld's XML schema standards for easy integration and error-free functionality.
+1. **WeaponsSorterSettings.cs**
+   - **Type**: `WeaponsSorterSettings`
+   - **Member**: `ExposeData`
+   - **Purpose**: Handles the saving and loading of settings.
+
+2. **WeaponsSorterMod.cs**
+   - **Type**: `WeaponsSorterMod`
+   - **Members**: `DoSettingsWindowContents`, `SettingsCategory`, `WeaponsSorterMod`, `WriteSettings`
+   - **Purpose**: Manages the mod's settings and user interface.
+
+3. **WeaponsSorter.cs**
+   - **Type**: `NextSortOption`, `WeaponsSorter`
+   - **Members**: `addWeaponToCategory`, `sortByAmmo`, `sortByMod`, `sortByTag`, `sortByTech`, `SortWeapons`, `updateTags`, `WeaponsSorter`
+   - **Purpose**: Implements the logic for sorting weapons based on different criteria.
+
+### XML Integration
+The mod includes one XML file that defines the structure of weapon categories:
+
+- **ThingCategories.xml**
+  - **Def**: `ThingCategoryDef`
+  - **Purpose**: Defines the categories for organizing weapons.
 
 ## Harmony Patching
-- Consider using Harmony for non-destructive patching to maintain compatibility with other mods.
-- Implement postfix and prefix Harmony patches to safely expand or modify game behaviors without altering original game code.
+
+The mod uses Harmony patching to integrate seamlessly with RimWorld's existing systems. Harmony allows for the modification of game behavior without altering the original codebase. The patches in this mod primarily involve:
+
+- Modifying the way weapons are displayed and categorized in the game.
+- Enhancing the settings menu to include sorting options.
 
 ## Suggestions for Copilot
-- **Enhance functionality with automated suggestions**:
-  - Automate the creation of custom categories based on player preferences using snippets.
-  - Generate pattern-based sorting logic, leveraging keywords like `sort`, `move`, and `group`.
 
-- **Encourage code reusability**:
-  - Suggest reusable methods and patterns for sorting functionalities across different parts of the mod.
+To maximize the effectiveness of GitHub Copilot in developing the **WeaponsSorter** mod, consider the following suggestions:
 
-- **Facilitate multilingual support**:
-  - Enable automatic translation entries based on existing pattern recognition within language files.
+1. **Code Snippets**:
+   - Provide code snippets for common sorting algorithms and Harmony patches.
+   - Include examples of XML definitions for weapon categories.
 
-- **Promote efficient XML handling**:
-  - Recommend XML snippets that adhere to RimWorld’s modding standards, especially for handling `ThingCategoryDefs`.
+2. **Documentation**:
+   - Document the purpose and usage of each C# class and member.
+   - Explain how the XML file integrates with the game's data structures.
 
-By adhering to these structured guidelines and leveraging the power of GitHub Copilot, mod developers can streamline their development process, improve code quality and consistency, and enhance user experience within RimWorld modding projects.
+3. **Examples**:
+   - Offer examples of how to add new sorting options or integrate with additional mods.
+   - Demonstrate best practices for handling settings and user preferences.
 
+4. **Debugging Tips**:
+   - Provide tips for debugging Harmony patches and XML configurations.
+   - Suggest strategies for ensuring compatibility with different versions of RimWorld.
 
-This file encapsulates the objectives, technical details, and coding norms related to the Weapons Sorter mod, offering clear guidance for any developer involved in the project, utilizing GitHub Copilot as a supportive tool.
+By following these guidelines, GitHub Copilot can assist developers in efficiently creating and maintaining the **WeaponsSorter** mod, ensuring a smooth and organized experience for players.
+
+---
+
+This .github/copilot-instructions.md file provides a comprehensive guide for using GitHub Copilot in the development of the WeaponsSorter mod, covering key aspects such as mod overview, features, coding patterns, XML integration, Harmony patching, and suggestions for Copilot.
 
 ## Project Solution Guidelines
 - Relevant mod XML files are included as Solution Items under the solution folder named XML, these can be read and modified from within the solution.
@@ -72,4 +97,6 @@ This file encapsulates the objectives, technical details, and coding norms relat
 ## Hard rules (must follow)
 - Do NOT run commands that modify the repo (no git commit, git apply, dotnet format) unless explicitly asked.
 - Prefer minimal reads: read only the smallest code region needed (around the suspicious lines).
+- When mentioning SonarQube issues, automatically use the SonarQube MCP service to fetch and address issues instead of making inferred fixes without querying SonarQube first.
+- When mentioning the rimworld log, automatically use the Rimworld MCP service to fetch the log.
 

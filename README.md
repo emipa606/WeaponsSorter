@@ -10,6 +10,7 @@
 - Option to sort by tech-level
 - Option to sort by mod-name
 - Option to sort by weapon-tag
+- Option to sort by CE ammo-set
 - Option for grenades subcategory
 - Option for ranged subcategory
 - Option for melee subcategory
@@ -50,4 +51,4 @@ Since modding is just a hobby for me I expect no donations to keep modding. If y
 
  
 
-[![Image](https://img.shields.io/github/v/release/emipa606/WeaponsSorter?label=latest%20version&style=plastic&labelColor=0070cd&color=white)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2290406586) | tags: subcategories
+[![Image](https://img.shields.io/github/v/release/emipa606/WeaponsSorter?label=latest%20version&style=plastic&labelColor=0070cd&color=white)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2290406586) | subcategories
